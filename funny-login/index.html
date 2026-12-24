@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Escape Login</title>
+    <style>
+        /* Base Styles from Video */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .login-box {
+            position: relative;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: white;
+            width: 320px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+        }
+
+        /* The Button */
+        #loginBtn {
+            padding: 10px 30px;
+            background: #00d2ff;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s ease;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="container">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email" >
+        <input type="password" id="password" placeholder="Password" >
+        <br>
+        <button id="loginBtn">Login</button>
+    </div>
+
+    <script>
+        // Logic to make the button "run away"
+        const btn = document.getElementById('loginBtn');
+        const email = document.getElementById('email');
+
+        // Initial positions
+        const initialTop = btn.offsetTop;
+        const initialLeft = btn.offsetLeft;
+
+        btn.addEventListener('mouseover', () => {
+            // Check validation logic like the video (e.g., password length < 5)
+            const password = document.getElementById('password').value;
+            
+            if (password.length < 8) {
+                // Generate random coordinates within the window
+                const newX = Math.random() * (window.innerWidth - btn.clientWidth);
+                const newY = Math.random() * (window.innerHeight - btn.clientHeight);
+
+                btn.style.position = 'fixed'; // Allows it to move anywhere on screen
+                btn.style.left = newX + 'px';
+                btn.style.top = newY + 'px';
+            }
+        });
+
+        btn.addEventListener('click', () => {
+            alert('Login Successful! 🚀');
+        });
+    </script>
+</body>
+</html>
