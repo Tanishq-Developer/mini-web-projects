@@ -1,0 +1,57 @@
+
+        body {
+            background-color: #121212; 
+            color: white;
+        }
+
+
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+
+
+        .youtube-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .youtube-card:hover {
+            transform: translateY(-5px);
+            border-color: #555;
+        }
+
+        .card-img-top {
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .btn-watch {
+            background-color: #2b3e50;
+            color: white;
+            border: 1px solid #4a6278;
+            padding: 8px 20px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .btn-watch:hover {
+            background-color: #3e566d;
+            color: white;
+        }
+
+        footer {
+            border: 1px solid #444;
+            margin-top: 50px;
+            padding: 15px;
+            text-align: center;
+        }
