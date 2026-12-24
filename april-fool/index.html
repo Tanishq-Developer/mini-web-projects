@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>9 Move Button</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+<div class="zone"></div>
+
+<button id="btn" onclick="goToPrank()">Click Me 😈</button>
+
+<script>
+let count = 0;
+
+document.querySelectorAll(".zone").forEach(zone => {
+    zone.addEventListener("mouseenter", () => {
+        count++;
+
+        if (count >= 15) {
+            document.body.classList.add("stop");
+
+            document.getElementById("btn").innerText = "Ok click now 😄";
+        }
+    });
+});
+
+function goToPrank() {
+    // Only allow click AFTER stop
+    if (document.body.classList.contains("stop")) {
+        window.location.href = "prank.html";
+    }
+}
+
+</script>
+
+</body>
+</html>

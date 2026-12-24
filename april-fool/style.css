@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+/* Button */
+button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background: #22c55e;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Zones */
+.zone {
+    position: absolute;
+    width: 33.33%;
+    height: 33.33%;
+}
+
+/* Grid Layout */
+.zone:nth-child(1){top:0;left:0;}
+.zone:nth-child(2){top:0;left:33.33%;}
+.zone:nth-child(3){top:0;left:66.66%;}
+.zone:nth-child(4){top:33.33%;left:0;}
+.zone:nth-child(5){top:33.33%;left:33.33%;}
+.zone:nth-child(6){top:33.33%;left:66.66%;}
+.zone:nth-child(7){top:66.66%;left:0;}
+.zone:nth-child(8){top:66.66%;left:33.33%;}
+.zone:nth-child(9){top:66.66%;left:66.66%;}
+
+/* Movement ONLY when not stopped */
+body:not(.stop) .zone:nth-child(1):hover ~ button { top: 80%; left: 80%; }
+body:not(.stop) .zone:nth-child(2):hover ~ button { top: 80%; left: 20%; }
+body:not(.stop) .zone:nth-child(3):hover ~ button { top: 80%; left: 50%; }
+
+body:not(.stop) .zone:nth-child(4):hover ~ button { top: 20%; left: 80%; }
+body:not(.stop) .zone:nth-child(5):hover ~ button { top: 10%; left: 10%; }
+body:not(.stop) .zone:nth-child(6):hover ~ button { top: 50%; left: 10%; }
+
+body:not(.stop) .zone:nth-child(7):hover ~ button { top: 20%; left: 50%; }
+body:not(.stop) .zone:nth-child(8):hover ~ button { top: 50%; left: 80%; }
+body:not(.stop) .zone:nth-child(9):hover ~ button { top: 30%; left: 30%; }
