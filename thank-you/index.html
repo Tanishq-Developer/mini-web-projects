@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: white;
+            color: #333;
+        }
+
+        /* Border turns green ONLY when the exact correct info is typed */
+        input:valid {
+            border: 2px solid #38ef7d;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #00d2ff;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        /* The Thank You Screen (Hidden) */
+        #thanks-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* MAGIC: Only show thanks-screen if the form is valid and submitted to the target */
+        #thanks-screen:target {
+            display: flex;
+        }
+
+        .headphone-icon { font-size: 5rem; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <form action="#thanks-screen">
+            <h2>Confirmation</h2>
+            <p style="font-size: 0.8rem; margin-bottom: 10px; opacity: 0.8;">Enter details to unlock</p>
+            
+            <input type="email" 
+                   placeholder="Email" 
+                   pattern="vedant2542005@gmail.com" 
+                   required 
+                   autocomplete="off">
+
+            <input type="password" 
+                   placeholder="Password" 
+                   pattern="12345678" 
+                   required 
+                   autocomplete="off">
+            
+            <button type="submit" class="submit-btn">Confirm</button>
+        </form>
+    </div>
+
+    <div id="thanks-screen">
+        <div class="headphone-icon">🎧</div>
+        <h1>YOU'RE THE BEST!</h1>
+        <p style="font-size: 1.2rem; margin-top: 10px; padding: 0 20px;">
+            I'm so excited to get these headphones soon! <br> 
+            Thanks for being such a supportive brother. 🔥
+        </p>
+        <a href="." style="color: white; margin-top: 30px; text-decoration: none; opacity: 0.6;">Log Out</a>
+    </div>
+
+</body>
+</html>
